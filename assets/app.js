@@ -2,7 +2,7 @@
 /* =============================== helpers =============================== */
 var S = { role:null, pin:null, cred:null, data:null, tab:'entry', stab:'home', curLab:null, boot:null, itemDraft:{}, openLab:{}, ph:{}, gph:{}, viewAs:false, ck:null, rv:null, ckSid:null, sch:'lab' };
 
-var NEED_FNS=["bootstrap", "studentLogin", "studentUpdateProfile", "teacherLogin", "importRoster", "addStudents", "updateStudent", "deleteStudent", "addLab", "updateLab", "updateLabItems", "deleteLab", "saveRecord", "setAllForLab", "saveQuizBulk", "saveScore", "setAllScoreStatus", "saveScoreBulk", "updateWeights", "updateCourse", "changePin", "applyCoursePreset", "buildSummarySheet", "stuChangePassword", "stuSaveEmail", "stuSavePhoto", "stuDelPhoto", "stuSeen", "stuPhotos", "stuTestEmail", "stuRefresh", "grpCreate", "grpSearch", "grpInvite", "grpCancelInvite", "grpRespond", "grpLeave", "grpRename", "admPhotos", "admResetPassword", "admSetEmail", "admClearPhoto", "admViewAs", "admGroups", "admGroupCfg", "admGroupSave", "admGroupDelete", "admMove", "admAutoGroup", "admClearGroups", "admCases", "admCaseCfg", "admCaseSave", "admCaseDelete", "admCaseAssign", "admCaseAuto", "admCaseRelease", "admNotify", "admNotifs", "admHealth", "admRepair", "admLog", "admTestMail", "admSetAppUrl", "admExportGroups", "stuAttProbe", "stuCheckIn", "attGet", "attSave", "attOpen", "attClose", "attCode", "attLive", "attPhoto", "attSet", "attClear", "applySyllabus", "labsSaveAll", "taskSave", "taskDelete", "taskNotify", "admX3Settings", "rvList", "rvSave", "rvDelete", "rvSetStatus", "rvRenameTopic", "rvImport", "rvHome", "rvPlay", "rvFinish", "exportSession", "exportSessionSheet", "exportSummary", "buildMatrixSheet", "quizGet", "quizSave", "stuQuizLink"];
+var NEED_FNS=["bootstrap", "studentLogin", "studentUpdateProfile", "teacherLogin", "importRoster", "addStudents", "updateStudent", "deleteStudent", "addLab", "updateLab", "updateLabItems", "deleteLab", "saveRecord", "setAllForLab", "saveQuizBulk", "saveScore", "setAllScoreStatus", "saveScoreBulk", "updateWeights", "updateCourse", "changePin", "applyCoursePreset", "buildSummarySheet", "stuChangePassword", "stuSaveEmail", "stuSavePhoto", "stuDelPhoto", "stuSeen", "stuPhotos", "stuTestEmail", "stuRefresh", "grpCreate", "grpSearch", "grpInvite", "grpCancelInvite", "grpRespond", "grpLeave", "grpRename", "admPhotos", "admResetPassword", "admSetEmail", "admClearPhoto", "admViewAs", "admGroups", "admGroupCfg", "admGroupSave", "admGroupDelete", "admMove", "admAutoGroup", "admClearGroups", "admCases", "admCaseCfg", "admCaseSave", "admCaseDelete", "admCaseAssign", "admCaseAuto", "admCaseRelease", "admNotify", "admNotifs", "admHealth", "admRepair", "admLog", "admTestMail", "admSetAppUrl", "admExportGroups", "stuAttProbe", "stuCheckIn", "attGet", "attSave", "attOpen", "attClose", "attCode", "attLive", "attPhoto", "attSet", "attClear", "applySyllabus", "labsSaveAll", "taskSave", "taskDelete", "taskNotify", "admX3Settings", "rvList", "rvSave", "rvDelete", "rvSetStatus", "rvRenameTopic", "rvImport", "rvHome", "rvPlay", "rvFinish", "exportSession", "exportSessionSheet", "exportSummary", "buildMatrixSheet", "quizGet", "quizSave", "stuQuizLink", "attSetAll"];
 function el(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function fmt(n,d){d=d==null?1:d;var p=Math.pow(10,d);return (Math.round((Number(n)||0)*p)/p).toString();}
@@ -1496,7 +1496,7 @@ function ckDraw(){
   '<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><div><div style="font-weight:600">'+esc(labShort(lab))+'</div><div class="muted">'+(lab.date?thFull(lab.date):'')+(openNow?' &nbsp; เปิดอยู่ ปิดรับ '+clock(c.closeAt)+' น.':'')+'</div></div>'+
     '<div class="row"><span class="badge ok">มา '+k.present+'</span><span class="badge warn">สาย '+k.late+'</span><span class="badge gray">ขาด '+k.absent+'</span><span class="badge gray">ยังไม่มีข้อมูล '+k.none+'</span></div></div></div>'+form+
   '<div id="qzBox"></div>'+
-  '<div class="card" style="margin-top:14px;padding:0"><div class="row" style="padding:12px 16px;justify-content:space-between"><h3 style="font-size:15px">รายชื่อ ('+rows.length+' คน)</h3><div class="row"><input id="ckQ" class="in" style="width:180px;padding:6px 10px" placeholder="ค้นหา" value="'+esc(f)+'"><button id="ckRf" class="btn ghost sm">รีเฟรช</button></div></div><div style="overflow-x:auto"><table><thead><tr><th>นิสิต</th><th class="center">สถานะ</th><th>เวลา</th><th>ระยะ</th><th>วิธี</th><th></th></tr></thead><tbody>'+
+  '<div class="card" style="margin-top:14px;padding:0"><div class="row" style="padding:12px 16px;justify-content:space-between"><h3 style="font-size:15px">รายชื่อ ('+rows.length+' คน)</h3><div class="row" style="gap:6px"><button id="bAllP" class="btn green sm">มาทั้งหมด</button><button id="bAllN" class="btn ghost sm">ล้างเป็น – ทั้งหมด</button></div><div class="row"><input id="ckQ" class="in" style="width:180px;padding:6px 10px" placeholder="ค้นหา" value="'+esc(f)+'"><button id="ckRf" class="btn ghost sm">รีเฟรช</button></div></div><div style="overflow-x:auto"><table><thead><tr><th>นิสิต</th><th class="center">สถานะ</th><th>เวลา</th><th>ระยะ</th><th>วิธี</th><th></th></tr></thead><tbody>'+
     list.map(function(x){var o=opt(ATT,x.status);return '<tr data-q="'+esc((x.id+' '+x.name+' '+(x.nick||'')).toLowerCase())+'"><td><div style="font-weight:500">'+esc(x.name)+'</div><div class="mono">'+esc(x.id)+(x.nick?' '+esc(x.nick):'')+'</div></td><td class="center"><button class="pill '+o.c+'" data-st="'+esc(x.id)+'">'+o.l+'</button></td><td class="muted">'+clock(x.at)+'</td><td class="muted">'+(x.dist!==''&&x.dist!=null?meters(x.dist):'')+'</td><td class="muted">'+(x.via==='self'?'นิสิตเช็คเอง':x.via==='teacher'?'อาจารย์':'')+'</td><td>'+(x.photo?'<button class="btn ghost sm" data-ph="'+esc(x.id)+'">ดูรูป</button>':'')+'</td></tr>';}).join('')+'</tbody></table></div></div>';
   ckBind();
 }
@@ -1516,6 +1516,7 @@ function ckBind(){
   B('bExt',function(){var left=Math.max(0,Math.ceil((Date.parse(c.closeAt.replace(' ','T')+'+07:00')-Date.now())/60000));act(trun('attOpen',sid,left+15,false),'ต่อเวลาอีก 15 นาที',function(){ckLoad();});});
   B('bCls',function(){act(trun('attClose',sid),'ปิดเช็คชื่อแล้ว',function(){S.data.x3.open=(S.data.x3.open||[]).filter(function(k){return k!==sid;});stopTimers();ckLoad();});});
   B('bClr',function(){if(!confirm('ล้างข้อมูลเช็คชื่อทั้งหมดของคาบนี้ (รวมสถานะที่อาจารย์กรอกเอง) และรูปที่เก็บไว้?\nใช้เมื่อทดลองระบบก่อนสอนจริง'))return;act(trun('attClear',sid),'ล้างแล้ว',function(){stopTimers();x3Refresh(function(){renderTeacher();});});});
+  B('bAllP',function(){ckAll('present');});B('bAllN',function(){ckAll('');});
   B('bProj',ckProj);B('ckRf',function(){ckLoad();});
   if(el('ckQ'))el('ckQ').oninput=function(){var q=this.value.toLowerCase();S.ckf=this.value;el('ckBody').querySelectorAll('tbody tr').forEach(function(tr){tr.style.display=!q||tr.getAttribute('data-q').indexOf(q)>=0?'':'none';});};
   el('ckBody').onclick=function(e){
@@ -1541,6 +1542,27 @@ function ckProj(){
   function close(){clearInterval(S.ptmr);S.ptmr=null;clearInterval(t2);document.removeEventListener('keydown',esc2);d.remove();ckLoad(true);}
   function esc2(e){if(e.key==='Escape')close();}
   document.addEventListener('keydown',esc2);el('pjX').onclick=close;
+}
+
+// ตั้งสถานะทั้งห้อง: มาทั้งหมด / ล้างเป็น –
+function ckAll(st){
+  var r=S.ck3,sid=r.cfg.sid,k=ckCounts(r.rows),has=k.present+k.late+k.absent,lab=labById(sid)||{name:sid};
+  function go(only){closeModal();act(trun('attSetAll',sid,st,only),'',function(x){
+    r.rows.forEach(function(row){if(only&&row.status)return;row.status=st;S.data.records[row.id]=S.data.records[row.id]||{};S.data.records[row.id][sid]=S.data.records[row.id][sid]||{};S.data.records[row.id][sid].attend=st;});
+    toast(x.changed?(st?'บันทึกว่ามา '+x.changed+' คน':'ล้างเป็น – แล้ว '+x.changed+' คน'):'ไม่มีรายการที่ต้องเปลี่ยน');ckLoad(true);});}
+  var h='<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3 style="font-size:17px">'+(st?'บันทึกว่ามาทั้งหมด':'ล้างเป็น – ทั้งหมด')+'</h3><button id="aaX" class="btn ghost sm">ยกเลิก</button></div>'+
+    '<div class="muted" style="margin:8px 0 14px;line-height:1.7">'+esc(labShort(lab))+' ตอนนี้: มา '+k.present+' สาย '+k.late+' ขาด '+k.absent+' ยังไม่มีข้อมูล '+k.none+' คน</div>';
+  if(st){
+    h+=(k.none?'<button id="aa1" class="btn green" style="display:block;width:100%;margin-bottom:8px">เฉพาะคนที่ยังไม่มีข้อมูล ('+k.none+' คน)</button>':'')+
+      '<button id="aa2" class="btn '+(k.none?'ghost':'green')+'" style="display:block;width:100%">ทุกคน ('+r.rows.length+' คน)'+(has?' เขียนทับสาย/ขาดเดิม':'')+'</button>'+
+      '<div class="muted" style="margin-top:12px;font-size:12.5px">บันทึกแล้วกดที่สถานะของแต่ละคนเพื่อเปลี่ยนเป็นสายหรือขาดได้</div>';
+  }else{
+    h+='<div class="callout warn" style="margin-bottom:12px">สถานะของทุกคนในคาบนี้จะกลับเป็น – รวมเวลาเช็คชื่อและรูปที่นิสิตส่งมา (การตั้งค่าและการเปิดเช็คชื่อยังคงเดิม)</div>'+
+      '<button id="aa2" class="btn dark" style="display:block;width:100%">ล้างเป็น – ทั้ง '+has+' คนที่มีข้อมูล</button>';
+  }
+  openModal(h);el('aaX').onclick=closeModal;
+  if(el('aa1'))el('aa1').onclick=function(){go(true);};
+  el('aa2').onclick=function(){go(false);};
 }
 
 /* ===================== อาจารย์: ตารางเรียนและงาน/กำหนดส่ง ===================== */
