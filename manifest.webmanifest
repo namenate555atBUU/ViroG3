@@ -1,0 +1,30 @@
+{
+ "name": "ไวรัสวิทยา กลุ่ม 3",
+ "short_name": "ไวรัสวิทยา",
+ "lang": "th",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#e9eff8",
+ "theme_color": "#e9eff8",
+ "description": "เช็คชื่อ ดูคะแนน และทบทวนก่อนสอบ วิชาไวรัสวิทยา มหาวิทยาลัยบูรพา",
+ "icons": [
+  {
+   "src": "assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
