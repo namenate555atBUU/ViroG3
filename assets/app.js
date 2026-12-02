@@ -1,8 +1,8 @@
 
 /* =============================== helpers =============================== */
-var S = { role:null, pin:null, cred:null, data:null, tab:'entry', stab:'home', curLab:null, boot:null, itemDraft:{}, openLab:{}, ph:{}, gph:{}, viewAs:false, ck:null, rv:null, ckSid:null, sch:'lab' };
+var S = { role:null, pin:null, cred:null, data:null, tab:'entry', stab:'home', curLab:null, boot:null, itemDraft:{}, openLab:{}, ph:{}, gph:{}, viewAs:false, ck:null, rv:null, ckSid:null, sch:'cal' };
 
-var NEED_FNS=["bootstrap", "studentLogin", "studentUpdateProfile", "teacherLogin", "importRoster", "addStudents", "updateStudent", "deleteStudent", "addLab", "updateLab", "updateLabItems", "deleteLab", "saveRecord", "setAllForLab", "saveQuizBulk", "saveScore", "setAllScoreStatus", "saveScoreBulk", "updateWeights", "updateCourse", "changePin", "applyCoursePreset", "buildSummarySheet", "stuChangePassword", "stuSaveEmail", "stuSavePhoto", "stuDelPhoto", "stuSeen", "stuPhotos", "stuTestEmail", "stuRefresh", "grpCreate", "grpSearch", "grpInvite", "grpCancelInvite", "grpRespond", "grpLeave", "grpRename", "admPhotos", "admResetPassword", "admSetEmail", "admClearPhoto", "admViewAs", "admGroups", "admGroupCfg", "admGroupSave", "admGroupDelete", "admMove", "admAutoGroup", "admClearGroups", "admCases", "admCaseCfg", "admCaseSave", "admCaseDelete", "admCaseAssign", "admCaseAuto", "admCaseRelease", "admNotify", "admNotifs", "admHealth", "admRepair", "admLog", "admTestMail", "admSetAppUrl", "admExportGroups", "stuAttProbe", "stuCheckIn", "attGet", "attSave", "attOpen", "attClose", "attCode", "attLive", "attPhoto", "attSet", "attClear", "applySyllabus", "labsSaveAll", "taskSave", "taskDelete", "taskNotify", "admX3Settings", "rvList", "rvSave", "rvDelete", "rvSetStatus", "rvRenameTopic", "rvImport", "rvHome", "rvPlay", "rvFinish", "exportSession", "exportSessionSheet", "exportSummary", "buildMatrixSheet", "quizGet", "quizSave", "stuQuizLink", "attSetAll"];
+var NEED_FNS=["bootstrap", "studentLogin", "studentUpdateProfile", "teacherLogin", "importRoster", "addStudents", "updateStudent", "deleteStudent", "addLab", "updateLab", "updateLabItems", "deleteLab", "saveRecord", "setAllForLab", "saveQuizBulk", "saveScore", "setAllScoreStatus", "saveScoreBulk", "updateWeights", "updateCourse", "changePin", "applyCoursePreset", "buildSummarySheet", "stuChangePassword", "stuSaveEmail", "stuSavePhoto", "stuDelPhoto", "stuSeen", "stuPhotos", "stuTestEmail", "stuRefresh", "grpCreate", "grpSearch", "grpInvite", "grpCancelInvite", "grpRespond", "grpLeave", "grpRename", "admPhotos", "admResetPassword", "admSetEmail", "admClearPhoto", "admViewAs", "admGroups", "admGroupCfg", "admGroupSave", "admGroupDelete", "admMove", "admAutoGroup", "admClearGroups", "admCases", "admCaseCfg", "admCaseSave", "admCaseDelete", "admCaseAssign", "admCaseAuto", "admCaseRelease", "admNotify", "admNotifs", "admHealth", "admRepair", "admLog", "admTestMail", "admSetAppUrl", "admExportGroups", "stuAttProbe", "stuCheckIn", "attGet", "attSave", "attOpen", "attClose", "attCode", "attLive", "attPhoto", "attSet", "attClear", "applySyllabus", "labsSaveAll", "taskSave", "taskDelete", "taskNotify", "admX3Settings", "rvList", "rvSave", "rvDelete", "rvSetStatus", "rvRenameTopic", "rvImport", "rvHome", "rvPlay", "rvFinish", "exportSession", "exportSessionSheet", "exportSummary", "buildMatrixSheet", "quizGet", "quizSave", "stuQuizLink", "attSetAll", "calGet", "calSaveDefaults", "calSaveSession", "calSaveEvent", "calDeleteEvent", "calRemind", "calRemindPreview", "docList", "docBegin", "docPutPage", "docFinish", "docSet", "docDelete", "docPage", "stuDocPage"];
 function el(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function fmt(n,d){d=d==null?1:d;var p=Math.pow(10,d);return (Math.round((Number(n)||0)*p)/p).toString();}
@@ -608,6 +608,10 @@ function virusAt(i){return VKINDS[((i%VKINDS.length)+VKINDS.length)%VKINDS.lengt
 function virusBg(){return '';}
 function ic(n){
   var P={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+    doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>',
     check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',
     chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     game:'<path d="M12 3l2.2 5.3 5.8.5-4.4 3.8 1.4 5.6L12 15l-5 3.2 1.4-5.6L4 8.8l5.8-.5z"/>',
@@ -830,8 +834,8 @@ function emailModal(){
 
 
 /* ============================== นิสิต ============================== */
-var SDOCK=[['home','วันนี้','home'],['checkin','เช็คชื่อ','check'],['scores','คะแนน','chart'],['review','ทบทวน','game'],['more','เพิ่มเติม','more']];
-var SUBT={group:'กลุ่มทำงาน',case:'เคสศึกษา',notif:'แจ้งเตือน',me:'โปรไฟล์ของฉัน',tasks:'งานและกำหนดส่ง'};
+var SDOCK=[['home','วันนี้','home'],['checkin','เช็คชื่อ','check'],['cal','ปฏิทิน','cal'],['scores','คะแนน','chart'],['review','ทบทวน','game'],['more','เพิ่มเติม','more']];
+var SUBT={group:'กลุ่มทำงาน',case:'เคสศึกษา',notif:'แจ้งเตือน',me:'โปรไฟล์ของฉัน',tasks:'งานและกำหนดส่ง',docs:'เอกสารประกอบการเรียน'};
 function openCk(){var a=((x3().att||{}).open)||[];return a.filter(function(o){return !o.done;});}
 function renderStudent(){
   document.body.classList.remove('dense');
@@ -849,18 +853,19 @@ function renderStudent(){
   el('dock').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.stab=b.getAttribute('data-t');renderStudent();window.scrollTo(0,0);if(S.stab!=='home'&&S.stab!=='me'&&S.stab!=='scores')refreshExtra();});
   drawStab();
 }
-function drawStab(){({home:stuToday,checkin:stuCheckin,scores:stuScores,review:stuReview,more:stuMore,group:stuGroup,case:stuCase,notif:stuNotif,me:stuMe,tasks:stuTasks}[S.stab]||stuToday)();}
+function drawStab(){({home:stuToday,checkin:stuCheckin,scores:stuScores,review:stuReview,more:stuMore,group:stuGroup,case:stuCase,notif:stuNotif,me:stuMe,tasks:stuTasks,cal:stuCal,docs:stuDocs}[S.stab]||stuToday)();}
 function refreshExtra(cb){
   if(S.viewAs)return;var tab=S.stab;
-  srun('stuRefresh').then(function(x){var old=S.data.extra;x.profile.photo=old.profile.photo;var changed=JSON.stringify(x)!==JSON.stringify(old);S.data.extra=x;
+  srun('stuRefresh').then(function(x){var old=S.data.extra;x.profile.photo=old.profile.photo;var changed=JSON.stringify(x)!==JSON.stringify(old)||!!S._stale;S.data.extra=x;S._stale=changed&&S.stab!==tab;
     if(cb)cb();
-    else if(changed&&S.stab===tab&&!el('mdl')&&!S.ckBusy&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))renderStudent();}).catch(function(){});
+    else if(changed&&S.stab===tab&&(S._stale=false,true)&&!el('mdl')&&!S.ckBusy&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))renderStudent();}).catch(function(){});
 }
 
 function stuMore(){
   var un=((S.data.extra.notifs||{}).unread)||0,g=S.data.extra.group,cs=S.data.extra.caseInfo||{};
   function row(t,ic2,title,sub2,badge){return '<button class="card" data-go="'+t+'" style="display:flex;width:100%;gap:14px;align-items:center;text-align:left;margin:0 0 10px"><span class="logo" style="flex:none">'+ic(ic2)+'</span><span class="grow"><b style="font-weight:600">'+title+'</b><div class="muted">'+sub2+'</div></span>'+(badge?'<span class="badge warn">'+badge+'</span>':'')+'</button>';}
   el('stab').innerHTML=
+    row('docs','doc','เอกสารประกอบการเรียน',((x3().docs)||[]).length?((x3().docs)||[]).length+' รายการ เปิดอ่านในเว็บได้':'สไลด์และเอกสารที่อาจารย์เปิดให้อ่าน','')+
     row('tasks','cal','งานและกำหนดส่ง','คลิป VDO งานมอบหมาย และกำหนดอื่น ๆ','')+
     row('group','users','กลุ่มทำงาน',g?esc(g.name):'ยังไม่มีกลุ่ม สร้างหรือเข้าร่วมได้ที่นี่','')+
     row('case','file','เคสศึกษา',cs.mine?'เคสที่ '+esc(cs.mine.no):'ดูรายละเอียดเมื่ออาจารย์ประกาศ','')+
@@ -902,8 +907,8 @@ function stuToday(){
   (open.length?'<div class="ckcard" style="margin-bottom:14px"><div class="vv">'+virusSvg('corona',150)+'</div><div style="position:relative"><div class="sub" style="color:var(--ok-fg)">เปิดให้เช็คชื่ออยู่</div><div style="font-size:20px;font-weight:600;margin:4px 0 12px;max-width:66%">'+esc(labShort(labById(open[0].sid)||{name:open[0].sid}))+(labRest(labById(open[0].sid)||{name:''})?'<div class="muted" style="font-weight:400;font-size:14px">'+esc(labRest(labById(open[0].sid)))+'</div>':'')+'</div><button id="goCk" class="btn">เช็คชื่อตอนนี้</button></div></div>':'')+
   quizCards()+
   (todo.length?'<div class="callout warn" style="margin-bottom:14px"><div style="font-weight:600;margin-bottom:4px">สิ่งที่ควรทำ</div><ul style="margin:0;padding-left:18px;line-height:1.8">'+todo.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>':'')+
-  '<div class="card"><h3 style="font-size:16px">คาบถัดไป</h3>'+
-    [[nl2,'ปฏิบัติการ'],[nlc,'บรรยาย']].map(function(r){var l=r[0];return l?'<div class="due"><div class="when"><b>'+thShort(l.date).split(' ')[0]+'</b>'+thShort(l.date).split(' ')[1]+'</div><div class="grow"><div style="font-weight:500">'+esc(labShort(l))+'</div><div class="muted">'+(labRest(l)?esc(labRest(l)):r[1])+'</div></div><div class="muted" style="white-space:nowrap">'+countdown(l.date)+'</div></div>':'';}).join('')+'</div>'+
+  (calHomeCard()||('<div class="card"><h3 style="font-size:16px">คาบถัดไป</h3>'+
+    [[nl2,'ปฏิบัติการ'],[nlc,'บรรยาย']].map(function(r){var l=r[0];return l?'<div class="due"><div class="when"><b>'+thShort(l.date).split(' ')[0]+'</b>'+thShort(l.date).split(' ')[1]+'</div><div class="grow"><div style="font-weight:500">'+esc(labShort(l))+'</div><div class="muted">'+(labRest(l)?esc(labRest(l)):r[1])+'</div></div><div class="muted" style="white-space:nowrap">'+countdown(l.date)+'</div></div>':'';}).join('')+'</div>'))+
   (due.length?'<div class="card"><div class="row" style="justify-content:space-between"><h3 style="font-size:16px">กำหนดส่งใกล้ถึง</h3><a href="#" id="allDue" class="muted">ดูทั้งหมด</a></div>'+due.map(dueRow).join('')+'</div>':'')+
   '<div class="card"><h3 style="font-size:16px">เวลาเรียน</h3><div class="muted">นับเฉพาะคาบที่เปิดเช็คชื่อแล้ว คาบที่สายเกินเวลานับเป็นขาด</div>'+lim2(ms.lab,lim.lab,'ปฏิบัติการ')+lim2(ms.lec,lim.lec,'บรรยาย')+'<div class="muted" style="margin-top:10px">ขาดเกินเกณฑ์ในวิชาใดวิชาหนึ่ง จะได้เกรด F ตามประมวลรายวิชา</div></div>'+
   (nt.length?'<div class="card"><div class="row" style="justify-content:space-between"><h3 style="font-size:16px">ข้อความล่าสุด</h3><a href="#" id="allNt" class="muted">ทั้งหมด</a></div>'+nt.map(function(n){return '<div class="listrow"><div class="grow"><div style="font-weight:500">'+esc(n.title)+'</div><div class="muted">'+esc(String(n.body).slice(0,90))+'</div></div><div class="muted">'+esc(tshort(n.at))+'</div></div>';}).join('')+'</div>':'');
@@ -1205,6 +1210,287 @@ function quizPanel(sid){
   }).catch(function(e){if(el('qzBox'))box.innerHTML='<div class="card" style="margin-top:14px"><div class="err">'+esc(e.message)+'</div></div>';});
 }
 
+/* ===================== ปฏิทินนัดหมาย ===================== */
+function calItems(){
+  var c=((x3().cal)||[]).slice(),T=(x3().tasks)||[];
+  T.forEach(function(t){if(t.due)c.push({id:'t:'+t.id,sid:'',date:t.due,start:'',end:'',room:'',title:t.title,detail:t.detail||'',kind:'due'});});
+  c.sort(function(a,b){var x=a.date+(a.start||'99'),y=b.date+(b.start||'99');return x<y?-1:x>y?1:0;});
+  return c;
+}
+function calTitle(e){var l=e.sid&&labById(e.sid);return l?labShort(l):e.title;}
+function calSub(e){var l=e.sid&&labById(e.sid);return l?(labRest(l)||KIND_TH[l.kind]||''):'';}
+function calTime(e){return e.kind==='due'?'กำหนดส่ง':e.start?e.start+(e.end?'–'+e.end:'')+' น.':'ทั้งวัน';}
+function calDay(ymd){var d=diffDays(ymd);return d===0?'วันนี้':d===1?'พรุ่งนี้':thWd(ymd)+' '+thShort(ymd);}
+function nowHM(){var d=bkk();return p2(d.getHours())+':'+p2(d.getMinutes());}
+function calUpcoming(){var td=todayYmd(),hm=nowHM();return calItems().filter(function(e){return e.date>td||(e.date===td&&(!e.end||e.end>=hm));});}
+function docsOf(sid){return ((x3().docs)||[]).filter(function(d){return sid&&d.sid===sid;});}
+function calRow(e,opt){
+  opt=opt||{};var docs=docsOf(e.sid);
+  return '<div class="evt'+(e.cancel?' cancel':'')+(e.kind==='due'?' due2':'')+'"><div class="t">'+esc(calTime(e))+'</div><div class="grow">'+
+    '<div class="tt">'+esc(calTitle(e))+(e.cancel?' <span class="badge gray">งดนัด</span>':'')+'</div>'+
+    (calSub(e)?'<div class="muted">'+esc(calSub(e))+'</div>':'')+
+    (e.room&&!e.cancel?'<div class="meta">'+ic('pin')+'<span>'+esc(e.room)+'</span></div>':'')+
+    (e.detail&&!e.cancel?'<div class="meta prep">'+ic('list')+'<span>'+esc(e.detail)+'</span></div>':'')+
+    (e.note&&!e.cancel?'<div class="muted" style="margin-top:2px">'+esc(e.note)+'</div>':'')+
+    (docs.length?'<div class="row" style="margin-top:8px;gap:6px">'+docs.map(function(d){return '<button class="chip on" data-doc="'+esc(d.id)+'">'+ic('doc')+esc(d.title)+'</button>';}).join('')+'</div>':'')+
+    '</div>'+(opt.gcal&&!e.cancel?'<a class="btn ghost sm gc" href="'+esc(gcalUrl(e))+'" target="_blank" rel="noopener" title="เพิ่มลง Google Calendar">'+ic('plus')+'</a>':'')+'</div>';
+}
+// นิสิต: แท็บปฏิทิน
+function stuCal(){
+  var all=calItems(),td=todayYmd(),past=!!S.calPast,L=past?all.filter(function(e){return e.date<td;}).reverse():calUpcoming(),days={},order=[];
+  L.forEach(function(e){if(!days[e.date]){days[e.date]=[];order.push(e.date);}days[e.date].push(e);});
+  el('stab').innerHTML='<div style="margin:6px 2px 14px"><h1 style="font-size:clamp(26px,5.6vw,36px);line-height:1.15">ปฏิทินนัดหมาย</h1><div class="muted" style="margin-top:4px">วัน เวลา ห้อง และสิ่งที่ต้องเตรียมในแต่ละนัด</div></div>'+
+    '<div class="row" style="margin-bottom:14px"><button id="icsAll" class="btn sm">'+ic('cal')+' เพิ่มทั้งหมดลงปฏิทินในเครื่อง</button><button id="calPast" class="btn ghost sm">'+(past?'ดูนัดที่จะถึง':'ดูนัดที่ผ่านมา')+'</button></div>'+
+    (order.length?order.map(function(d){var n=diffDays(d);return '<div class="dayh'+(n===0?' today':n===1?' tom':'')+'"><b>'+calDay(d)+'</b>'+(n>1?'<span class="muted">'+countdown(d)+'</span>':'')+(n===0||n===1?'<span class="muted">'+thShort(d)+'</span>':'')+'</div><div class="card evlist">'+days[d].map(function(e){return calRow(e,{gcal:true});}).join('')+'</div>';}).join('')
+      :'<div class="card"><div class="muted">'+(past?'ยังไม่มีนัดที่ผ่านมา':'ยังไม่มีนัดหมายที่จะถึง')+'</div></div>')+
+    '<div class="muted" style="margin:14px 2px;line-height:1.7;font-size:12.5px">ปุ่ม "เพิ่มทั้งหมด" ให้ไฟล์ปฏิทิน (.ics) ที่มีการเตือนล่วงหน้า 1 วันและ 1 ชั่วโมง เปิดไฟล์แล้วเลือกเพิ่มลงปฏิทิน ถ้าอาจารย์เปลี่ยนเวลาภายหลัง ต้องเพิ่มใหม่ ส่วนปุ่ม + ข้างแต่ละนัดใช้เพิ่มทีละรายการลง Google Calendar ถ้าใช้ iPhone ให้เปิดเว็บใน Safari ตอนกดเพิ่ม</div>';
+  el('icsAll').onclick=function(){var u=calUpcoming().filter(function(e){return !e.cancel;});if(!u.length){toast('ยังไม่มีนัดหมายที่จะถึง',true);return;}dlIcs(u,'virology-g3.ics');toast('สร้างไฟล์ปฏิทินแล้ว '+u.length+' รายการ');};
+  el('calPast').onclick=function(){S.calPast=!past;stuCal();};
+}
+// การ์ดหน้าแรก
+function calHomeCard(){
+  var u=calUpcoming().filter(function(e){return e.kind!=='due';}).slice(0,3);
+  if(!u.length)return '';
+  var first=u[0],n=diffDays(first.date);
+  return '<div class="card"><div class="row" style="justify-content:space-between"><h3 style="font-size:16px">นัดหมายถัดไป</h3><a href="#" id="allCal" class="muted">ดูปฏิทิน</a></div>'+
+    (n<=1&&!first.cancel?'<div class="callout info" style="margin:10px 0 2px"><b>'+(n===0?'วันนี้':'พรุ่งนี้')+' '+esc(calTime(first))+'</b> '+esc(calTitle(first))+(first.room?' ที่ '+esc(first.room):'')+(first.detail?'<div style="margin-top:4px">เตรียม: '+esc(first.detail)+'</div>':'')+'</div>':'')+
+    u.map(function(e){return '<div class="due"><div class="when"><b>'+thShort(e.date).split(' ')[0]+'</b>'+thShort(e.date).split(' ')[1]+'</div><div class="grow"><div style="font-weight:500">'+esc(calTitle(e))+(e.cancel?' <span class="badge gray">งดนัด</span>':'')+'</div><div class="muted">'+esc(calTime(e))+(e.room?' \u2022 '+esc(e.room):'')+'</div></div><div class="muted" style="white-space:nowrap">'+countdown(e.date)+'</div></div>';}).join('')+'</div>';
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('#allCal');if(b){e.preventDefault();S.stab='cal';renderStudent();window.scrollTo(0,0);}
+});
+/* ---- ไฟล์ปฏิทิน (.ics) และลิงก์ Google Calendar ---- */
+function icsEsc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');}
+function icsDT(ymd,hm){return ymd.replace(/-/g,'')+'T'+hm.replace(':','')+'00';}
+function icsNext(ymd){var p=ymdParts(ymd),d=new Date(Date.UTC(p.y,p.m-1,p.d+1));return d.getUTCFullYear()+p2(d.getUTCMonth()+1)+p2(d.getUTCDate());}
+function icsFold(l){var o='';while(l.length>72){o+=l.slice(0,72)+'\r\n ';l=l.slice(72);}return o+l;}
+function calDesc(e){return [calSub(e),e.detail?'สิ่งที่ต้องเตรียม: '+e.detail:'',e.note].filter(Boolean).join('\n');}
+function icsText(L){
+  var c=S.data.course||{},stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Virology G3//TH','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+icsEsc('ไวรัสวิทยา'),
+    'BEGIN:VTIMEZONE','TZID:Asia/Bangkok','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:+0700','TZOFFSETTO:+0700','TZNAME:ICT','END:STANDARD','END:VTIMEZONE'];
+  L.forEach(function(e){
+    o.push('BEGIN:VEVENT','UID:'+String(e.id).replace(/[^\w-]/g,'')+'-'+e.date+'@virology-g3','DTSTAMP:'+stamp);
+    if(e.start){o.push('DTSTART;TZID=Asia/Bangkok:'+icsDT(e.date,e.start),'DTEND;TZID=Asia/Bangkok:'+icsDT(e.date,e.end||e.start));}
+    else o.push('DTSTART;VALUE=DATE:'+e.date.replace(/-/g,''),'DTEND;VALUE=DATE:'+icsNext(e.date));
+    o.push('SUMMARY:'+icsEsc((e.kind==='due'?'กำหนดส่ง: ':'')+calTitle(e)));
+    if(e.room)o.push('LOCATION:'+icsEsc(e.room));
+    if(calDesc(e))o.push('DESCRIPTION:'+icsEsc(calDesc(e)));
+    o.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(calTitle(e)),'TRIGGER:-P1D','END:VALARM');
+    if(e.start)o.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(calTitle(e)),'TRIGGER:-PT1H','END:VALARM');
+    o.push('END:VEVENT');
+  });
+  o.push('END:VCALENDAR');
+  return o.map(icsFold).join('\r\n')+'\r\n';
+}
+function dlIcs(L,name){
+  var b=new Blob([icsText(L)],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},1500);
+}
+function gcalUrl(e){
+  var d=e.start?icsDT(e.date,e.start)+'/'+icsDT(e.date,e.end||e.start):e.date.replace(/-/g,'')+'/'+icsNext(e.date);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(calTitle(e))+'&dates='+d+'&ctz=Asia%2FBangkok'+
+    (e.room?'&location='+encodeURIComponent(e.room):'')+(calDesc(e)?'&details='+encodeURIComponent(calDesc(e)):'');
+}
+
+/* ===================== อาจารย์: ปฏิทิน (ในเมนู ตารางและงาน) ===================== */
+function drawCal(){
+  var b=el('schBody');b.innerHTML='<div class="card"><div class="muted">กำลังโหลดปฏิทิน</div></div>';
+  trun('calGet').then(function(c){S.cal=c;if(S.sch==='cal'&&el('schBody'))calDraw();}).catch(function(e){b.innerHTML='<div class="card"><div class="err">'+esc(e.message)+'</div></div>';});
+}
+function calDraw(){
+  var c=S.cal,d=c.def,td=todayYmd(),past=!!S.tcalPast,L=c.items.filter(function(e){return past?e.date<td:e.date>=td;});if(past)L.reverse();
+  function defRow(k,lab2){var x=d[k];return '<div class="row" style="flex-wrap:wrap;gap:8px;margin-top:10px"><div style="width:90px;font-weight:500">'+lab2+'</div>'+
+    '<input type="time" class="sm-in" id="d_'+k+'_s" value="'+esc(x.start)+'"><span class="muted">ถึง</span><input type="time" class="sm-in" id="d_'+k+'_e" value="'+esc(x.end)+'">'+
+    '<input class="sm-in grow" style="min-width:160px" id="d_'+k+'_r" placeholder="ห้อง เช่น SC1-301" value="'+esc(x.room)+'"></div>';}
+  var r=c.remind;
+  el('schBody').innerHTML=
+  '<div class="card"><h3 style="font-size:16px">เวลาและห้องเริ่มต้น</h3><div class="muted">ใช้กับทุกคาบที่ยังไม่ได้ตั้งเฉพาะ ถ้าคาบไหนต่างไป กดแก้ที่คาบนั้นในรายการด้านล่าง</div>'+defRow('lab','ปฏิบัติการ')+defRow('lec','บรรยาย')+
+    '<button id="dSave" class="btn sm" style="margin-top:12px">บันทึกค่าเริ่มต้น</button></div>'+
+  '<div class="card"><div class="row" style="justify-content:space-between"><div class="grow" style="min-width:220px"><h3 style="font-size:16px">เตือนนิสิตทางอีเมล</h3><div class="muted">ส่งอีเมลตอนเย็นก่อนวันนัด บอกเวลา ห้อง และสิ่งที่ต้องเตรียม ถึงนิสิตที่กรอกอีเมลไว้</div></div>'+
+    '<span class="badge '+(r.on?'ok':'gray')+'">'+(r.on?'เปิดอยู่ ส่งเวลา '+r.hour+':00 น.':'ปิดอยู่')+'</span></div>'+
+    '<div class="row" style="margin-top:12px"><select id="rH" class="sm-in">'+[16,17,18,19,20,21].map(function(h){return '<option value="'+h+'"'+(h===Number(r.hour)?' selected':'')+'>ส่งเวลา '+h+':00 น.</option>';}).join('')+'</select>'+
+    '<button id="rOn" class="btn sm '+(r.on?'ghost':'green')+'">'+(r.on?'ปิดการเตือน':'เปิดการเตือน')+'</button>'+(r.on?'<button id="rUpd" class="btn ghost sm">เปลี่ยนเวลา</button>':'')+'<button id="rPrev" class="btn ghost sm">ดูตัวอย่างอีเมลของพรุ่งนี้</button></div>'+
+    (r.last?'<div class="muted" style="margin-top:8px">ส่งล่าสุดสำหรับนัดวันที่ '+esc(thShort(r.last))+'</div>':'')+'</div>'+
+  '<div class="card"><div class="row" style="justify-content:space-between"><h3 style="font-size:16px">นัดหมาย'+(past?'ที่ผ่านมา':'ที่จะถึง')+'</h3><div class="row"><button id="cPast" class="btn ghost sm">'+(past?'ดูที่จะถึง':'ดูที่ผ่านมา')+'</button><button id="cAdd" class="btn sm">เพิ่มนัดหมาย</button></div></div>'+
+    '<div class="muted" style="margin:4px 0 6px">คาบเรียนมาจากตารางเรียน (วันที่แก้ได้ในแท็บ ปฏิบัติการ / บรรยาย) นัดหมายอื่น เช่น นัดสอบหรือนัดส่งงาน เพิ่มได้ที่ปุ่ม เพิ่มนัดหมาย</div>'+
+    (L.length?L.map(function(e){var l=e.sid&&labById(e.sid);return '<div class="due"><div class="when"><b>'+thShort(e.date).split(' ')[0]+'</b>'+thShort(e.date).split(' ')[1]+'</div><div class="grow"><div style="font-weight:500">'+esc(l?labShort(l)+(labRest(l)?' - '+labRest(l):''):e.title)+
+      (e.cancel?' <span class="badge gray">งดนัด</span>':'')+(e.kind==='event'?(e.show===false?' <span class="badge gray">ซ่อน</span>':' <span class="badge">นัดหมายอื่น</span>'):'')+'</div>'+
+      '<div class="muted">'+thWd(e.date)+' '+esc(calTime(e))+(e.room?' \u2022 '+esc(e.room):' \u2022 ยังไม่ระบุห้อง')+'</div>'+(e.detail?'<div class="muted">เตรียม: '+esc(e.detail)+'</div>':'')+'</div>'+
+      '<button class="btn ghost sm" data-ce="'+esc(e.id)+'">แก้ไข</button></div>';}).join(''):'<div class="muted" style="padding:10px 0">ไม่มีรายการ</div>')+'</div>';
+  function saveD(){var o={};['lab','lec'].forEach(function(k){o[k]={start:el('d_'+k+'_s').value,end:el('d_'+k+'_e').value,room:el('d_'+k+'_r').value};});
+    act(trun('calSaveDefaults',o),'บันทึกค่าเริ่มต้นแล้ว',function(c2){S.cal=c2;calDraw();calPush();});}
+  el('dSave').onclick=saveD;
+  el('rOn').onclick=function(){act(trun('calRemind',!r.on,Number(el('rH').value)),r.on?'ปิดการเตือนแล้ว':'เปิดการเตือนแล้ว',function(c2){S.cal=c2;calDraw();});};
+  if(el('rUpd'))el('rUpd').onclick=function(){act(trun('calRemind',true,Number(el('rH').value)),'เปลี่ยนเวลาแล้ว',function(c2){S.cal=c2;calDraw();});};
+  el('rPrev').onclick=function(){act(trun('calRemindPreview',''),'',function(p){
+    openModal('<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3 style="font-size:16px">ตัวอย่างอีเมลเตือนของ '+esc(thFull(p.day))+'</h3><button id="pX" class="btn ghost sm">ปิด</button></div>'+
+      '<div class="muted" style="margin:6px 0 10px">ผู้รับ '+p.recipients+' จาก '+p.total+' คน (เฉพาะคนที่กรอกอีเมล)</div>'+
+      (p.count?'<div class="ibox" style="white-space:pre-wrap;line-height:1.7;font-size:14px">'+esc(p.text)+'</div>':'<div class="callout">วันนั้นไม่มีนัดหมาย ระบบจะไม่ส่งอีเมล</div>'));el('pX').onclick=closeModal;});};
+  el('cPast').onclick=function(){S.tcalPast=!past;calDraw();};
+  el('cAdd').onclick=function(){evModal(null);};
+  el('schBody').querySelectorAll('[data-ce]').forEach(function(b){b.onclick=function(){evModal(c.items.filter(function(x){return x.id===b.getAttribute('data-ce');})[0]);};});
+}
+// ให้หน้านิสิต (โหมดดูแทน) และข้อมูลอาจารย์ใช้ข้อมูลล่าสุด
+function calPush(){if(S.data.x3)S.data.x3.cal=S.cal.items;}
+function evModal(e){
+  var ses=e&&e.sid,l=ses&&labById(e.sid);e=e||{id:'',date:todayYmd(),start:'',end:'',room:'',title:'',detail:'',show:true};
+  var def=ses?S.cal.def[l&&l.kind==='lec'?'lec':'lab']:null;
+  openModal('<h3 style="font-size:16px">'+(ses?'ตั้งเฉพาะคาบ: '+esc(labShort(l||{name:e.title})):e.id?'แก้ไขนัดหมาย':'เพิ่มนัดหมาย')+'</h3>'+
+    (ses?'<div class="muted" style="margin-top:4px">'+esc(thFull(e.date))+' (เปลี่ยนวันที่ได้ในแท็บ '+(l&&l.kind==='lec'?'บรรยาย':'ปฏิบัติการ')+') ช่องที่เว้นว่างใช้ค่าเริ่มต้น '+esc(def.start+'–'+def.end+(def.room?' '+def.room:''))+'</div>':
+      '<label class="fld" style="margin-top:10px"><span class="l">ชื่อนัดหมาย</span><input id="eT" class="in" placeholder="เช่น นัดสอบปฏิบัติการย่อย" value="'+esc(e.title)+'"></label>'+
+      '<label class="fld" style="margin-top:10px"><span class="l">วันที่</span><input id="eD" type="date" class="in" value="'+esc(e.date)+'"></label>')+
+    '<div class="row" style="margin-top:10px;flex-wrap:nowrap"><label class="fld grow"><span class="l">เวลาเริ่ม</span><input id="eS" type="time" class="in" value="'+esc(ses&&e.start===def.start?'':e.start)+'"></label><label class="fld grow"><span class="l">เวลาเลิก</span><input id="eE" type="time" class="in" value="'+esc(ses&&e.end===def.end?'':e.end)+'"></label></div>'+
+    '<label class="fld" style="margin-top:10px"><span class="l">ห้อง / สถานที่</span><input id="eR" class="in" value="'+esc(ses&&e.room===def.room?'':e.room)+'"></label>'+
+    '<label class="fld" style="margin-top:10px"><span class="l">สิ่งที่ต้องเตรียม / ทำ</span><textarea id="eX" class="in" rows="3" placeholder="เช่น ใส่เสื้อกาวน์ อ่านคู่มือปฏิบัติการบทที่ 2 มาก่อน">'+esc(e.detail)+'</textarea></label>'+
+    '<label class="row" style="margin-top:10px"><input type="checkbox" id="eShow" class="chk"'+((ses?!e.cancel:e.show!==false)?' checked':'')+'> '+(ses?'มีนัดคาบนี้ (เอาเครื่องหมายออก = งดนัด นิสิตจะเห็นว่างดนัด)':'แสดงให้นิสิตเห็น')+'</label>'+
+    '<div class="row" style="margin-top:14px;justify-content:space-between"><div>'+(ses?'<button id="eReset" class="btn ghost sm">ใช้ค่าเริ่มต้นทั้งหมด</button>':e.id?'<button id="eDel" class="btn ghost sm">ลบนัดหมาย</button>':'')+'</div><div class="row"><button id="eNo" class="btn ghost sm">ยกเลิก</button><button id="eOk" class="btn sm">บันทึก</button></div></div>');
+  function done(c2){S.cal=c2;closeModal();calDraw();calPush();}
+  el('eNo').onclick=closeModal;
+  el('eOk').onclick=function(){
+    var o={start:el('eS').value,end:el('eE').value,room:el('eR').value,detail:el('eX').value,show:el('eShow').checked};
+    if(ses)act(trun('calSaveSession',e.sid,o),'บันทึกแล้ว',done);
+    else{o.id=e.id;o.title=el('eT').value;o.date=el('eD').value;act(trun('calSaveEvent',o),'บันทึกแล้ว',done);}
+  };
+  if(el('eDel'))el('eDel').onclick=function(){if(confirm('ลบนัดหมายนี้?'))act(trun('calDeleteEvent',e.id),'ลบแล้ว',done);};
+  if(el('eReset'))el('eReset').onclick=function(){act(trun('calDeleteEvent','ses-'+e.sid),'ใช้ค่าเริ่มต้นแล้ว',done);};
+}
+
+/* ===================== เอกสารประกอบการเรียน (ดูได้อย่างเดียว มีลายน้ำ) ===================== */
+// นิสิต: รายการเอกสาร
+function stuDocs(){
+  var D=(x3().docs)||[];
+  el('stab').innerHTML='<div class="muted" style="margin:0 2px 12px;line-height:1.7">เปิดอ่านได้ในเว็บนี้เท่านั้น ทุกหน้ามีชื่อและรหัสนิสิตของคุณกำกับ กรุณาอย่าเผยแพร่ต่อ</div>'+
+    (D.length?'<div class="card">'+D.map(function(d){var l=d.sid&&labById(d.sid);return '<button class="listrow docrow" data-doc="'+esc(d.id)+'"><span class="dicon">'+ic('doc')+'</span><span class="grow"><b style="font-weight:600;display:block">'+esc(d.title)+'</b><span class="muted">'+d.pages+' หน้า'+(l?' • '+esc(labShort(l)):'')+'</span></span>'+(diffDays(String(d.at).slice(0,10))>-7?'<span class="badge">ใหม่</span>':'')+'</button>';}).join('')+'</div>'
+      :'<div class="card"><div class="muted">ยังไม่มีเอกสาร อาจารย์จะเปิดให้อ่านเมื่อถึงเวลา</div></div>');
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-doc]');if(!b)return;
+  var id=b.getAttribute('data-doc'),d=((x3().docs)||[]).filter(function(x){return x.id===id;})[0];
+  if(d)openViewer(d,false);
+});
+/* ---- ตัวแสดงเอกสาร ---- */
+function wmText(teacher){
+  if(teacher)return {a:'ตัวอย่างสำหรับอาจารย์',b:'นิสิตจะเห็นชื่อและรหัสของตนเองตรงนี้'};
+  var s=S.data.student;return {a:s.name+'  '+s.id,b:'ไวรัสวิทยา กลุ่ม 3 • เปิดดู '+thShort(todayYmd())+' '+nowHM()+' น. • ห้ามเผยแพร่'};
+}
+function drawWm(cv,img,w){
+  var W=cv.width=img.naturalWidth||img.width,H=cv.height=img.naturalHeight||img.height,x=cv.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(img,0,0,W,H);
+  var fs=Math.max(16,Math.round(W/30));
+  x.save();x.globalAlpha=.13;x.fillStyle='#163a70';x.font='600 '+fs+'px "Noto Sans Thai","Inter",sans-serif';x.textAlign='center';x.textBaseline='middle';
+  x.translate(W/2,H/2);x.rotate(-Math.PI/7);
+  var stepY=fs*5.2,stepX=Math.max(x.measureText(w.a).width,fs*10)+fs*4,R=Math.hypot(W,H)/2+stepX;
+  for(var yy=-R,row=0;yy<R;yy+=stepY,row++)for(var xx=-R+(row%2?stepX/2:0);xx<R;xx+=stepX){x.fillText(w.a,xx,yy);x.font='500 '+Math.round(fs*.55)+'px "Noto Sans Thai","Inter",sans-serif';x.fillText(w.b,xx,yy+fs*.95);x.font='600 '+fs+'px "Noto Sans Thai","Inter",sans-serif';}
+  x.restore();
+  x.save();x.globalAlpha=.55;x.fillStyle='#163a70';x.font='500 '+Math.round(fs*.5)+'px "Noto Sans Thai","Inter",sans-serif';x.textAlign='right';x.fillText(w.a+' • '+w.b,W-fs*.6,H-fs*.5);x.restore();
+}
+function openViewer(d,teacher){
+  closeViewer();
+  var v=document.createElement('div');v.id='viewer';v.className='viewer';v.setAttribute('role','dialog');v.setAttribute('aria-label',d.title);
+  var h='';for(var i=1;i<=d.pages;i++)h+='<div class="vpage" data-p="'+i+'"><div class="vload"><div class="spin"></div><span class="muted">หน้า '+i+'</span></div></div>';
+  v.innerHTML='<div class="vbar"><button id="vX" class="btn ghost sm">ปิด</button><div class="grow" style="min-width:0"><div class="vt">'+esc(d.title)+'</div><div class="muted" id="vPg">'+d.pages+' หน้า</div></div></div>'+
+    '<div class="vbody" id="vBody">'+h+'<div class="muted vnote">เอกสารนี้สำหรับนิสิตในรายวิชาเท่านั้น ทุกหน้ามีชื่อและรหัสของผู้เปิดดูกำกับไว้</div></div>';
+  document.body.appendChild(v);document.body.classList.add('noscroll');
+  ['contextmenu','dragstart','selectstart','copy'].forEach(function(t){v.addEventListener(t,function(e){e.preventDefault();});});
+  el('vX').onclick=closeViewer;
+  var wm=wmText(teacher),q=[],act2=0,dead=false;for(i=1;i<=d.pages;i++)q.push(i);
+  S.viewerStop=function(){dead=true;};
+  function one(){
+    if(dead||!q.length)return;var n=q.shift();act2++;
+    var p=teacher?trun('docPage',d.id,n):srun('stuDocPage',d.id,n);
+    p.then(function(r){
+      if(dead)return;var img=new Image();
+      img.onload=function(){img.onload=img.onerror=null;if(dead)return;var box=v.querySelector('.vpage[data-p="'+n+'"]');if(!box)return;var cv=document.createElement('canvas');drawWm(cv,img,wm);box.innerHTML='';box.appendChild(cv);box.classList.add('ok');act2--;one();};
+      img.onerror=function(){img.onload=img.onerror=null;fail('แสดงภาพไม่ได้');};
+      img.src='data:image/jpeg;base64,'+r.img;r.img=null;
+    }).catch(function(e){fail(e.message);});
+    function fail(m){var box=v.querySelector('.vpage[data-p="'+n+'"]');if(box)box.innerHTML='<div class="vload"><span class="err">หน้า '+n+': '+esc(m)+'</span></div>';act2--;one();}
+  }
+  one();one();
+  var bd=el('vBody');bd.addEventListener('scroll',function(){var P=bd.querySelectorAll('.vpage'),top=bd.scrollTop+bd.clientHeight/3,c=1;
+    for(var k=0;k<P.length;k++)if(P[k].offsetTop<=top)c=k+1;el('vPg').textContent='หน้า '+c+' / '+d.pages;},{passive:true});
+}
+function closeViewer(){var v=el('viewer');if(S.viewerStop)S.viewerStop();if(v){v.querySelectorAll('canvas').forEach(function(c){c.width=c.height=0;});v.remove();}document.body.classList.remove('noscroll');}
+document.addEventListener('keydown',function(e){
+  if(!el('viewer'))return;
+  if(e.key==='Escape'){closeViewer();return;}
+  if((e.ctrlKey||e.metaKey)&&/^[spc]$/i.test(e.key)){e.preventDefault();toast('เอกสารนี้ดูได้ในเว็บเท่านั้น',true);}
+});
+
+/* ===================== อาจารย์: เมนู เอกสาร ===================== */
+function tabDocs(){
+  var v=el('tabview');
+  v.innerHTML='<div class="card"><h3 style="font-size:16px">เพิ่มเอกสาร (PDF)</h3><div class="muted" style="margin-top:4px;line-height:1.7">ระบบแปลงแต่ละหน้าเป็นภาพในเครื่องของอาจารย์ก่อนอัปโหลด นิสิตจึงไม่ได้รับไฟล์ PDF ต้นฉบับ และทุกหน้าที่นิสิตเปิดจะมีชื่อและรหัสของนิสิตคนนั้นเป็นลายน้ำ</div>'+
+    '<label class="fld" style="margin-top:12px"><span class="l">ไฟล์ PDF (ไม่เกิน 150 หน้า)</span><input id="dF" type="file" accept="application/pdf,.pdf" class="in"></label>'+
+    '<label class="fld" style="margin-top:10px"><span class="l">ชื่อที่นิสิตเห็น</span><input id="dT" class="in" placeholder="เช่น สไลด์บรรยาย บทที่ 2"></label>'+
+    '<label class="fld" style="margin-top:10px"><span class="l">ผูกกับคาบเรียน (ไม่บังคับ แสดงในปฏิทินของคาบนั้นด้วย)</span><select id="dS" class="in"><option value="">ไม่ผูกกับคาบ</option>'+labOptions('',['lab','lec'])+'</select></label>'+
+    '<div class="row" style="margin-top:12px"><button id="dUp" class="btn sm">อัปโหลด</button><span class="muted">อัปโหลดแล้วยังซ่อนไว้ กดเปิดให้นิสิตดูเมื่อพร้อม</span></div><div id="dProg"></div></div>'+
+    '<div class="card"><h3 style="font-size:16px">เอกสารทั้งหมด</h3><div id="dList"><div class="muted" style="padding:8px 0">กำลังโหลด</div></div></div>'+
+    '<div class="muted" style="margin:8px 2px;line-height:1.7;font-size:12.5px">ข้อจำกัด: ระบบปิดการดาวน์โหลด การคลิกขวา และการพิมพ์ในหน้าเว็บ แต่ไม่สามารถกันการแคปหน้าจอหรือถ่ายรูปหน้าจอได้ ลายน้ำจึงช่วยให้รู้ว่าภาพที่หลุดออกไปมาจากใคร</div>';
+  el('dF').onchange=function(){var f=el('dF').files[0];if(f&&!el('dT').value)el('dT').value=f.name.replace(/\.pdf$/i,'');};
+  el('dUp').onclick=docUpload;
+  docLoad();
+}
+function docLoad(){trun('docList').then(docDrawList).catch(function(e){if(el('dList'))el('dList').innerHTML='<div class="err">'+esc(e.message)+'</div>';});}
+function docDrawList(L){
+  S.docs=L;var b=el('dList');if(!b)return;
+  b.innerHTML=L.length?L.map(function(d){var l=d.sid&&labById(d.sid),up=d.status!=='ready';
+    return '<div class="listrow" style="align-items:flex-start;flex-wrap:wrap"><span class="dicon">'+ic('doc')+'</span><div class="grow" style="min-width:200px"><div style="font-weight:600">'+esc(d.title)+'</div>'+
+      '<div class="muted">'+d.pages+' หน้า'+(d.bytes?' • '+(d.bytes/1048576).toFixed(1)+' MB':'')+(l?' • '+esc(labShort(l)):'')+' • เพิ่มเมื่อ '+esc(tshort(d.at))+'</div>'+
+      (up?'<div class="muted" style="color:var(--bad-fg)">อัปโหลดไม่เสร็จ ลบแล้วอัปโหลดใหม่</div>':'')+'</div>'+
+      '<div class="row" style="gap:6px">'+(up?'':'<span class="badge '+(d.show?'ok':'gray')+'">'+(d.show?'นิสิตเห็นแล้ว':'ซ่อนอยู่')+'</span><button class="btn sm '+(d.show?'ghost':'green')+'" data-ds="'+esc(d.id)+'">'+(d.show?'ซ่อน':'เปิดให้นิสิตดู')+'</button><button class="btn ghost sm" data-dv="'+esc(d.id)+'">ดูตัวอย่าง</button><button class="btn ghost sm" data-de="'+esc(d.id)+'">แก้ไข</button>')+
+      '<button class="btn ghost sm" data-dd="'+esc(d.id)+'">ลบ</button></div></div>';}).join(''):'<div class="muted" style="padding:8px 0">ยังไม่มีเอกสาร</div>';
+  b.onclick=function(e){var x=e.target.closest('button');if(!x)return;var g=function(a){return x.getAttribute(a);},id=g('data-ds')||g('data-dv')||g('data-de')||g('data-dd'),d=L.filter(function(q){return q.id===id;})[0];if(!d)return;
+    if(g('data-ds'))act(trun('docSet',id,{show:!d.show}),d.show?'ซ่อนเอกสารแล้ว':'เปิดให้นิสิตดูแล้ว',docDrawList);
+    else if(g('data-dv'))openViewer(d,true);
+    else if(g('data-dd')){if(confirm('ลบเอกสาร "'+d.title+'"? นิสิตจะเปิดดูไม่ได้อีก (ไฟล์ภาพถูกย้ายไปถังขยะใน Google Drive)'))act(trun('docDelete',id),'ลบแล้ว',docDrawList);}
+    else docEdit(d);};
+}
+function docEdit(d){
+  openModal('<h3 style="font-size:16px">แก้ไขเอกสาร</h3><label class="fld" style="margin-top:10px"><span class="l">ชื่อที่นิสิตเห็น</span><input id="deT" class="in" value="'+esc(d.title)+'"></label>'+
+    '<label class="fld" style="margin-top:10px"><span class="l">ผูกกับคาบเรียน</span><select id="deS" class="in"><option value="">ไม่ผูกกับคาบ</option>'+labOptions(d.sid,['lab','lec'])+'</select></label>'+
+    '<div class="row" style="margin-top:14px;justify-content:flex-end"><button id="deNo" class="btn ghost sm">ยกเลิก</button><button id="deOk" class="btn sm">บันทึก</button></div>');
+  el('deNo').onclick=closeModal;
+  el('deOk').onclick=function(){act(trun('docSet',d.id,{title:el('deT').value,sid:el('deS').value}),'บันทึกแล้ว',function(L){closeModal();docDrawList(L);});};
+}
+// โหลด pdf.js เฉพาะตอนอาจารย์อัปโหลด
+function pdfOpen(file){
+  if(window.__pdfOpen)return window.__pdfOpen(file);
+  var base=new URL('assets/pdfjs/',location.href).href;
+  return import(base+'pdf.min.js').then(function(lib){
+    lib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';
+    return file.arrayBuffer().then(function(buf){return lib.getDocument({data:buf}).promise;});
+  }).then(function(pdf){
+    return {numPages:pdf.numPages,render:function(n){return pdf.getPage(n).then(function(pg){
+      var v1=pg.getViewport({scale:1}),sc=Math.min(2.6,1500/Math.max(v1.width,1)),vp=pg.getViewport({scale:sc}),cv=document.createElement('canvas');
+      cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);
+      return pg.render({canvasContext:x,viewport:vp}).promise.then(function(){var u=cv.toDataURL('image/jpeg',.82);cv.width=cv.height=0;pg.cleanup();return u;});});},
+      close:function(){try{pdf.destroy();}catch(e){}}};
+  });
+}
+function docUpload(){
+  var f=el('dF').files[0],title=el('dT').value.trim(),sid=el('dS').value,pr=el('dProg');
+  if(!f){toast('เลือกไฟล์ PDF ก่อน',true);return;}
+  if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){toast('รองรับเฉพาะไฟล์ PDF',true);return;}
+  if(!title){toast('ใส่ชื่อเอกสารก่อน',true);return;}
+  var btn=el('dUp');btn.disabled=true;var P,id,files=[],bytes=0,done=0,stop=false;
+  function show(m,k){if(el('dProg'))el('dProg').innerHTML='<div style="margin-top:12px"><div class="row" style="justify-content:space-between"><span>'+m+'</span><span class="muted">'+(k==null?'':Math.round(k*100)+'%')+'</span></div><div class="bar" style="margin-top:6px"><i style="width:'+Math.round((k||0)*100)+'%"></i></div></div>';}
+  function end(err){btn.disabled=false;if(P&&P.close)P.close();window.onbeforeunload=null;
+    if(err){if(el('dProg'))el('dProg').innerHTML='<div class="err">'+esc(err)+'</div>';toast(err,true);if(id)docLoad();}}
+  show('กำลังเปิดไฟล์',0);window.onbeforeunload=function(){return 'กำลังอัปโหลด';};
+  pdfOpen(f).then(function(p){P=p;if(P.numPages>150)throw new Error('เอกสารมี '+P.numPages+' หน้า เกิน 150 หน้า กรุณาแบ่งไฟล์');
+    return trun('docBegin',{title:title,sid:sid,pages:P.numPages});})
+  .then(function(r){id=r.id;
+    var next=1;
+    function worker(){if(stop||next>P.numPages)return Promise.resolve();var n=next++;
+      return P.render(n).then(function(u){return trun('docPutPage',id,n,u);}).then(function(x){files[x.n-1]=x.file;bytes+=x.bytes;done++;show('อัปโหลดหน้า '+done+' / '+P.numPages,done/P.numPages);return worker();})
+        .catch(function(e){stop=true;throw e;});}
+    return Promise.all([worker(),worker()]);})
+  .then(function(){show('กำลังบันทึก',1);return trun('docFinish',id,files,bytes);})
+  .then(function(L){end();el('dF').value='';el('dT').value='';if(el('dProg'))el('dProg').innerHTML='<div class="callout ok" style="margin-top:12px">อัปโหลดแล้ว '+files.length+' หน้า กด เปิดให้นิสิตดู เมื่อพร้อม</div>';docDrawList(L);})
+  .catch(function(e){end((e&&e.message)||'อัปโหลดไม่สำเร็จ');});
+}
+
 /* ====================== อาจารย์: รายชื่อนิสิต + รูป + ช่วยเหลือ ====================== */
 function loadPhotos(cb){if(S.phLoaded){cb();return;}trun('admPhotos').then(function(m){S.ph=m;S.phLoaded=true;cb();}).catch(function(){cb();});}
 function profOf(id){return (S.data.profiles||{})[id]||{};}
@@ -1425,13 +1711,14 @@ function drawAdmin(){
 /* ===================== อาจารย์: โครงหน้าใหม่ (แถบข้างซ้าย) ===================== */
 var TGROUPS=[
   ['สอนวันนี้',[['checkin','เช็คชื่อ','check'],['entry','กรอกคะแนน','edit'],['review','เกมทบทวน','game']]],
-  ['รายวิชา',[['schedule','ตารางและงาน','cal'],['summary','สรุปและส่งออก','sum'],['labs','รายการประเมิน','tool']]],
+  ['รายวิชา',[['schedule','ตารางและงาน','cal'],['docs','เอกสาร','doc'],['summary','สรุปและส่งออก','sum'],['labs','รายการประเมิน','tool']]],
   ['นิสิต',[['roster','นิสิต','user'],['groups','กลุ่ม','users'],['cases','เคส','file'],['notify','แจ้งเตือน','send']]],
   ['ระบบ',[['admin','ดูแลระบบ','gear'],['settings','ตั้งค่า','key']]]
 ];
 function stopTimers(){if(S.tmr){clearInterval(S.tmr);S.tmr=null;}if(S.ptmr){clearInterval(S.ptmr);S.ptmr=null;}}
 function renderTeacher(){
   document.body.classList.add('dense');
+  if(!S._urlSync&&!S.viewAs&&/^https:/.test(location.href)&&S.boot&&S.boot.appUrl!==siteUrl()){S._urlSync=1;trun('admSetAppUrl',siteUrl()).then(function(u){S.boot.appUrl=u;}).catch(function(){});}
   var c=S.data.course,open=(S.data.x3&&S.data.x3.open)||[];closeModal();stopTimers();
   el('view').innerHTML=virusBg()+
   '<div class="shell"><aside class="rail" id="nav"><div class="who"><span class="logo">'+virusSvg('corona',34)+'</span><div><b>'+esc(c.name)+'</b><span class="muted">'+esc(c.group)+' ปี '+esc(c.year)+'</span></div></div>'+
@@ -1440,7 +1727,7 @@ function renderTeacher(){
   '<main class="main">'+(S.data.isDefaultPin?'<div class="callout warn" style="margin-bottom:12px">อาจารย์ยังใช้รหัสเริ่มต้นอยู่ แนะนำให้เปลี่ยนที่เมนู ตั้งค่า</div>':'')+(x3Notice())+'<div id="tabview"></div></main></div>';
   el('lo').onclick=logout;el('tq').onclick=showAppQR;
   el('nav').addEventListener('click',function(e){var b=e.target.closest('button.it');if(!b)return;S.tab=b.getAttribute('data-t');renderTeacher();window.scrollTo(0,0);});
-  var F={checkin:tabCheckin,entry:tabEntry,review:tabReview,schedule:tabSchedule,summary:tabSummary,labs:tabLabs,roster:tabRoster,groups:tabGroups,cases:tabCases,notify:tabNotify,admin:tabAdmin,settings:tabSettings};
+  var F={checkin:tabCheckin,entry:tabEntry,review:tabReview,schedule:tabSchedule,summary:tabSummary,labs:tabLabs,roster:tabRoster,groups:tabGroups,cases:tabCases,notify:tabNotify,admin:tabAdmin,settings:tabSettings,docs:tabDocs};
   (F[S.tab]||tabCheckin)();
 }
 function x3Notice(){
@@ -1567,17 +1854,17 @@ function ckAll(st){
 
 /* ===================== อาจารย์: ตารางเรียนและงาน/กำหนดส่ง ===================== */
 function tabSchedule(){
-  var v=el('tabview'),x=S.data.x3||{},f=S.sch||(S.sch='lab');
+  var v=el('tabview'),x=S.data.x3||{},f=S.sch||(S.sch='cal');
   v.innerHTML=
   '<div class="card"><div class="row" style="justify-content:space-between"><div class="grow" style="min-width:240px"><h3 style="font-size:16px">ตารางเรียนตามประมวลรายวิชา</h3><div class="muted" style="margin-top:4px">ปฏิบัติการ 16 คาบ (รวมปฐมนิเทศ สอบกลางภาคและปลายภาค) บรรยาย 14 คาบ แก้วันที่และหมายเหตุได้ นิสิตเห็นทันที</div></div>'+
     '<button id="sylBtn" class="btn dark sm">ใช้ตารางตามประมวลรายวิชา</button></div>'+(x.hasOld?'<div class="muted" style="margin-top:8px">มีข้อมูลสำรองก่อนปรับตาราง อยู่ในชีตซ่อน _Labs_old _Records_old _Scores_old</div>':'')+'</div>'+
-  '<div class="seg" id="schF" style="margin:14px 0;grid-template-columns:repeat(4,1fr)">'+[['lab','ปฏิบัติการ'],['lec','บรรยาย'],['extra','คะแนนอื่น'],['task','งานมอบหมาย']].map(function(t){return '<button data-f="'+t[0]+'" class="'+(f===t[0]?'active':'')+'">'+t[1]+'</button>';}).join('')+'</div><div id="schBody"></div>';
+  '<div class="seg" id="schF" style="margin:14px 0;grid-template-columns:repeat(5,1fr)">'+[['cal','ปฏิทินและห้อง'],['lab','ปฏิบัติการ'],['lec','บรรยาย'],['extra','คะแนนอื่น'],['task','งานมอบหมาย']].map(function(t){return '<button data-f="'+t[0]+'" class="'+(f===t[0]?'active':'')+'">'+t[1]+'</button>';}).join('')+'</div><div id="schBody"></div>';
   el('schF').onclick=function(e){var b=e.target.closest('button');if(!b)return;S.sch=b.getAttribute('data-f');tabSchedule();};
   el('sylBtn').onclick=function(){
     if(!confirm('ปรับตารางเรียน รายการประเมิน และสัดส่วนคะแนนตามประมวลรายวิชา?\n- ระบบสำรองข้อมูลเดิมไว้ในชีตซ่อนก่อน\n- คะแนนของคาบที่รหัสตรงกัน (lab1-lab12) จะยังอยู่\n- ตั้งสาย = 0 คะแนน (สายเกิน 30 นาทีนับเป็นขาด)'))return;
     act(trun('applySyllabus'),'ปรับตารางตามประมวลแล้ว',function(d){S.data=d;S.curLab=pickLabId(d.labs);S.ckSid=null;renderTeacher();});
   };
-  if(f==='task')drawTasks();else drawSessions(f);
+  if(f==='task')drawTasks();else if(f==='cal')drawCal();else drawSessions(f);
 }
 function drawSessions(f){
   var K=f==='lab'?['intro','lab','mid','fin']:f==='lec'?['lec']:['extra'],L=S.data.labs.filter(function(l){return K.indexOf(l.kind||'lab')>=0;}),td=todayYmd();

@@ -233,3 +233,40 @@ details>summary{outline:none;cursor:pointer}
 .qzcard .qi{width:46px;height:46px;border-radius:15px;background:linear-gradient(160deg,#ffd978,#ffb13b);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 8px 16px -8px rgba(255,160,40,.8)}
 .qzcard.lock .qi{background:linear-gradient(160deg,#cfd6e2,#a9b3c4);box-shadow:none}
 .qzcard .qi svg{width:24px;height:24px}
+
+/* ----- ปฏิทินนัดหมาย ----- */
+.dayh{display:flex;gap:10px;align-items:baseline;margin:18px 4px 8px;font-size:15px}
+.dayh b{font-weight:600}
+.dayh.today b{color:var(--accent-d)}.dayh.tom b{color:var(--warn-fg)}
+.evlist{padding:6px 18px}
+.evt{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.evt:last-child{border-bottom:none}
+.evt .t{min-width:96px;font-weight:600;font-size:14px;color:var(--accent-d);padding-top:1px;font-variant-numeric:tabular-nums}
+.evt .tt{font-weight:600;font-size:15.5px;line-height:1.45}
+.evt .meta{display:flex;gap:7px;align-items:flex-start;margin-top:5px;font-size:14px;color:var(--text);line-height:1.55}
+.evt .meta svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--muted)}
+.evt .meta.prep{background:var(--warn-bg);color:var(--warn-fg);padding:7px 10px;border-radius:12px}
+.evt .meta.prep svg{color:var(--warn-fg)}
+.evt.cancel .t,.evt.cancel .tt{color:var(--faint);text-decoration:line-through}
+.evt.due2 .t{color:var(--warn-fg)}
+.evt .gc{padding:6px 8px;flex:none}.evt .gc svg{width:16px;height:16px;display:block}
+.chip svg{width:14px;height:14px}
+.btn svg{width:16px;height:16px;vertical-align:-3px}
+@media(max-width:480px){.evt{flex-wrap:wrap;gap:4px 12px}.evt .t{min-width:0;width:100%}.evlist{padding:4px 14px}}
+
+/* ----- เอกสาร ----- */
+.dicon{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-d);display:flex;align-items:center;justify-content:center;flex:none}
+.dicon svg{width:22px;height:22px}
+.docrow{width:100%;background:transparent;text-align:left;color:inherit;font:inherit;align-items:center}
+.docrow:hover{background:rgba(10,114,232,.04)}
+body.noscroll{overflow:hidden}
+.viewer{position:fixed;inset:0;z-index:85;background:#dfe5ee;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.vbar{display:flex;gap:12px;align-items:center;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.vt{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:16px 12px 40px}
+.vpage{max-width:980px;margin:0 auto 14px;background:#fff;border-radius:6px;box-shadow:0 4px 20px -8px rgba(20,40,80,.35);min-height:52vh;overflow:hidden}
+.vpage.ok{min-height:0}
+.vpage canvas{display:block;width:100%;height:auto;pointer-events:none}
+.vload{min-height:52vh;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;padding:20px;text-align:center}
+.vnote{text-align:center;max-width:620px;margin:6px auto 0;font-size:12.5px}
+@media print{body *{visibility:hidden!important}body::after{content:"เอกสารนี้ดูได้ในเว็บเท่านั้น";visibility:visible;display:block;padding:40px;font-size:20px}}
